@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MF Transit | Transit, Douane & Logistique Internationale</title>
+<meta name="description" content="MF Transit - Commissionnaire en transit, import-export, fret maritime, fret aérien, transport routier et dédouanement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-950:#0c1440;
+    --indigo-900:#111c5c;
+    --indigo-800:#182876;
+    --indigo-700:#1f3494;
+    --indigo-600:#2c46c4;
+    --indigo-500:#3d5ce0;
+    --gold-500:#d3a13a;
+    --gold-400:#e6bb5c;
+    --ink:#0f1329;
+    --slate-600:#5a6079;
+    --slate-400:#8a90a8;
+    --mist:#f4f6fb;
+    --mist-2:#eceffa;
+    --white:#ffffff;
+    --line:#e3e7f3;
+    --radius:14px;
+    --shadow:0 20px 45px -20px rgba(15,19,41,.25);
+    --shadow-sm:0 8px 20px -10px rgba(15,19,41,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;font-weight:700;color:var(--indigo-950);letter-spacing:-0.01em;}
+  img,svg{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;}
+  section{position:relative;}
+
+  /* ---------- SPLASH / INTRO ---------- */
+  #splash{
+    position:fixed;inset:0;z-index:9999;
+    background:radial-gradient(120% 140% at 50% 20%, var(--indigo-800) 0%, var(--indigo-950) 55%, #080c2c 100%);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;
+    transition:opacity .7s ease, visibility .7s ease;
+  }
+  #splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  .splash-logo{
+    width:150px;height:150px;border-radius:50%;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    box-shadow:0 0 0 6px rgba(255,255,255,.08), 0 25px 60px -15px rgba(0,0,0,.6);
+    animation:splashPop 1s cubic-bezier(.2,.9,.25,1) both;
+  }
+  .splash-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .splash-logo span{font-family:'Sora',sans-serif;font-weight:800;font-size:34px;color:var(--indigo-950);}
+  .splash-name{
+    font-family:'Sora',sans-serif;font-weight:800;font-style:italic;font-size:clamp(30px,5.4vw,48px);
+    color:#fff;letter-spacing:.02em;opacity:0;animation:splashFade .8s ease .5s forwards;
+    text-align:center;
+  }
+  .splash-name em{font-style:italic;font-weight:500;color:var(--gold-400);}
+  .splash-tag{
+    font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55);
+    opacity:0;animation:splashFade .8s ease .8s forwards;
+  }
+  .splash-bar{width:220px;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;opacity:0;animation:splashFade .5s ease .5s forwards;}
+  .splash-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold-500),var(--gold-400));animation:loadBar 2.1s ease .6s forwards;}
+  @keyframes splashPop{0%{transform:scale(.4);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  @keyframes splashFade{to{opacity:1;}}
+  @keyframes loadBar{to{width:100%;}}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:500;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .3s ease, transform .4s ease;
+  }
+  header.scrolled{box-shadow:0 10px 30px -18px rgba(15,19,41,.25);}
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1320px;margin:0 auto;flex-wrap:nowrap;}
+  .brand{display:flex;align-items:center;gap:12px;flex:none;}
+  .brand-logo{
+    width:66px;height:66px;border-radius:50%;flex:none;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border:2px solid var(--gold-400);
+    box-shadow:var(--shadow-sm);
+  }
+  .brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .brand-logo span{font-family:'Sora',sans-serif;font-weight:800;font-size:18px;color:var(--gold-400);}
+  .brand-name{font-family:'Sora',sans-serif;font-weight:800;font-style:italic;font-size:32px;color:var(--indigo-800);line-height:1;letter-spacing:-.01em;white-space:nowrap;flex:none;}
+  .brand-name em{font-style:italic;font-weight:600;}
+  nav.main-nav{display:flex;align-items:center;gap:18px;flex:none;}
+  nav.main-nav a{font-size:14px;font-weight:600;color:var(--ink);position:relative;padding:6px 0;white-space:nowrap;}
+  nav.main-nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold-500);transition:width .25s ease;}
+  nav.main-nav a:hover::after{width:100%;}
+  .nav-actions{display:flex;align-items:center;gap:18px;flex:none;}
+  .phone-pill{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--indigo-800);white-space:nowrap;flex:none;}
+  .phone-pill svg{width:16px;height:16px;flex:none;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 24px;border-radius:999px;font-weight:700;font-size:14px;
+    cursor:pointer;border:none;transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{background:linear-gradient(135deg,var(--gold-400),var(--gold-500));color:var(--indigo-950);box-shadow:0 12px 24px -10px rgba(211,161,58,.6);}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(211,161,58,.7);}
+  .btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+  .btn-indigo{background:var(--indigo-800);color:#fff;}
+  .btn-indigo:hover{background:var(--indigo-900);transform:translateY(-2px);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .burger span{width:24px;height:2px;background:var(--indigo-900);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:168px 0 110px;overflow:hidden;
+    background:radial-gradient(120% 100% at 85% 0%, var(--indigo-700) 0%, var(--indigo-950) 45%, #090d2e 100%);
+    color:#fff;
+  }
+  .hero-routes{position:absolute;inset:0;opacity:.18;pointer-events:none;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-400);
+    margin-bottom:22px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold-400);}
+  .hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.1;color:#fff;margin-bottom:22px;}
+  .hero h1 span{color:var(--gold-400);}
+  .hero p.lead{font-size:17px;color:rgba(255,255,255,.72);max-width:520px;margin-bottom:16px;}
+  .slogan-line{
+    display:flex;flex-wrap:wrap;gap:10px 0;margin:26px 0 34px;
+  }
+  .slogan-line b{
+    font-family:'Sora',sans-serif;font-weight:700;font-size:14.5px;color:#fff;
+    padding:0 16px;border-right:1px solid rgba(255,255,255,.25);
+  }
+  .slogan-line b:first-child{padding-left:0;}
+  .slogan-line b:last-child{border-right:none;}
+  .slogan-line b em{color:var(--gold-400);font-style:normal;}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:46px;}
+  .hero-stats{display:flex;gap:38px;flex-wrap:wrap;}
+  .hero-stats div b{display:block;font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+  .hero-stats div span{font-size:12.5px;color:rgba(255,255,255,.55);letter-spacing:.03em;}
+
+  .hero-art{position:relative;}
+  .hero-card{
+    position:relative;border-radius:22px;overflow:hidden;
+    box-shadow:0 40px 80px -25px rgba(0,0,0,.55);
+    border:1px solid rgba(255,255,255,.12);
+    aspect-ratio:560/460;
+  }
+  .float-card{
+    position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;
+    box-shadow:0 20px 40px -16px rgba(0,0,0,.4);display:flex;align-items:center;gap:12px;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  .float-card .ic{width:38px;height:38px;border-radius:10px;background:var(--mist-2);display:flex;align-items:center;justify-content:center;flex:none;}
+  .float-card .ic svg{width:20px;height:20px;color:var(--indigo-700);}
+  .float-card b{font-size:13.5px;display:block;}
+  .float-card span{font-size:11.5px;color:var(--slate-600);}
+  .fc1{top:-18px;left:-24px;animation-delay:0s;}
+  .fc2{bottom:-20px;right:-18px;animation-delay:1.2s;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  .wave-cut{position:absolute;left:0;right:0;bottom:-1px;line-height:0;z-index:1;}
+
+  /* ---------- MARQUEE / TRUST BAR ---------- */
+  .trustbar{background:var(--mist);border-bottom:1px solid var(--line);padding:22px 0;}
+  .trustbar .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}
+  .trustbar p{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-400);font-weight:700;}
+  .trust-tags{display:flex;gap:28px;flex-wrap:wrap;}
+  .trust-tags span{font-size:13.5px;font-weight:600;color:var(--indigo-800);display:flex;align-items:center;gap:8px;}
+  .trust-tags span::before{content:"";width:6px;height:6px;background:var(--gold-500);border-radius:50%;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .sec-eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-500);margin-bottom:14px;
+  }
+  .sec-head h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px;}
+  .sec-head p{color:var(--slate-600);font-size:15.5px;}
+  section.pad{padding:100px 0;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;}
+  .about-media{position:relative;}
+  .about-media .frame{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .about-badge{
+    position:absolute;bottom:-26px;right:-26px;background:var(--indigo-900);color:#fff;
+    border-radius:16px;padding:20px 24px;box-shadow:0 24px 50px -20px rgba(17,28,92,.55);
+    display:flex;align-items:center;gap:14px;
+  }
+  .about-badge b{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--gold-400);}
+  .about-badge span{font-size:12px;color:rgba(255,255,255,.7);max-width:120px;display:block;line-height:1.35;}
+  .about-copy .sec-eyebrow{margin-bottom:12px;}
+  .about-copy h2{margin-bottom:18px;}
+  .about-copy p{color:var(--slate-600);margin-bottom:16px;font-size:15.5px;}
+  .about-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 32px;}
+  .about-points li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .about-points li svg{width:20px;height:20px;color:var(--gold-500);flex:none;margin-top:2px;}
+
+  /* ---------- TEAM / NOTRE DIRECTION ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .team-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-sm);transition:transform .35s ease, box-shadow .35s ease;
+    padding:0 0 26px;text-align:center;
+  }
+  .team-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+  .team-photo{
+    aspect-ratio:1/1;width:100%;background:var(--mist-2);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    border-bottom:1px solid var(--line);overflow:hidden;
+  }
+  .team-photo img{width:100%;height:100%;object-fit:cover;}
+  .team-photo svg{width:52px;height:52px;color:var(--slate-400);}
+  .team-photo span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--slate-400);}
+  .team-card h3{font-size:16.5px;margin:20px 18px 4px;}
+  .team-role{display:block;font-size:12.5px;font-weight:700;color:var(--gold-500);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px;}
+  .team-card p{font-size:13.5px;color:var(--slate-600);padding:0 22px;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .svc-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-sm);transition:transform .35s ease, box-shadow .35s ease;
+    display:flex;flex-direction:column;
+  }
+  .svc-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+  .svc-media{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--indigo-950);}
+  .svc-media img{width:100%;height:100%;object-fit:cover;}
+  .svc-num{
+    position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;font-weight:800;font-size:13px;color:var(--indigo-900);z-index:2;
+  }
+  .svc-body{padding:22px 22px 26px;flex:1;display:flex;flex-direction:column;}
+  .svc-body h3{font-size:18px;margin-bottom:10px;}
+  .svc-body p{font-size:13.8px;color:var(--slate-600);margin-bottom:16px;flex:1;}
+  .svc-link{font-size:13px;font-weight:700;color:var(--indigo-700);display:inline-flex;align-items:center;gap:6px;}
+  .svc-link svg{width:14px;height:14px;transition:transform .25s ease;}
+  .svc-card:hover .svc-link svg{transform:translateX(4px);}
+
+  /* ---------- WHY ---------- */
+  .why-section{background:var(--indigo-950);color:#fff;position:relative;overflow:hidden;}
+  .why-section::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 60% at 90% 10%, rgba(211,161,58,.14), transparent 60%);
+  }
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;z-index:1;}
+  .why-card{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+    padding:30px 24px;transition:background .3s ease, transform .3s ease;
+  }
+  .why-card:hover{background:rgba(255,255,255,.08);transform:translateY(-6px);}
+  .why-card .ic{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--gold-400),var(--gold-500));display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .why-card .ic svg{width:24px;height:24px;color:var(--indigo-950);}
+  .why-card h3{color:#fff;font-size:16.5px;margin-bottom:10px;}
+  .why-card p{font-size:13.5px;color:rgba(255,255,255,.6);}
+
+  /* ---------- PROCESS ---------- */
+  .process-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .process-wrap::before{
+    content:"";position:absolute;top:26px;left:12.5%;right:12.5%;height:2px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .proc-step{position:relative;z-index:1;text-align:center;padding:0 18px;}
+  .proc-num{
+    width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--indigo-800);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+    font-family:'Sora',sans-serif;font-weight:800;color:var(--indigo-800);font-size:18px;
+  }
+  .proc-step h3{font-size:16px;margin-bottom:10px;}
+  .proc-step p{font-size:13.5px;color:var(--slate-600);}
+
+  /* ---------- STATS BAND ---------- */
+  .stats-band{background:linear-gradient(120deg,var(--indigo-800),var(--indigo-950));color:#fff;padding:56px 0;}
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+  .stats-row div{border-right:1px solid rgba(255,255,255,.14);}
+  .stats-row div:last-child{border-right:none;}
+  .stats-row b{display:block;font-family:'Sora',sans-serif;font-size:34px;font-weight:800;color:var(--gold-400);}
+  .stats-row span{font-size:12.5px;color:rgba(255,255,255,.65);letter-spacing:.04em;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:30px;}
+  .testi-stars{display:flex;gap:3px;margin-bottom:16px;color:var(--gold-500);}
+  .testi-stars svg{width:15px;height:15px;}
+  .testi-card p{font-size:14.5px;color:var(--ink);margin-bottom:22px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--indigo-800);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;}
+  .testi-who b{display:block;font-size:13.5px;}
+  .testi-who span{font-size:12px;color:var(--slate-600);}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg,var(--indigo-900),var(--indigo-700));
+    border-radius:26px;padding:60px 56px;display:flex;align-items:center;justify-content:space-between;
+    gap:30px;flex-wrap:wrap;color:#fff;position:relative;overflow:hidden;
+  }
+  .cta-banner::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(211,161,58,.16);}
+  .cta-banner h2{color:#fff;font-size:clamp(22px,3vw,30px);max-width:480px;}
+  .cta-banner p{color:rgba(255,255,255,.7);margin-top:10px;max-width:440px;font-size:14.5px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;}
+  .contact-info-card{background:var(--indigo-950);color:#fff;border-radius:20px;padding:40px;}
+  .contact-info-card h3{color:#fff;font-size:20px;margin-bottom:8px;}
+  .contact-info-card>p{color:rgba(255,255,255,.6);font-size:14px;margin-bottom:28px;}
+  .cinfo-item{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .cinfo-item .ic{width:38px;height:38px;border-radius:10px;background:rgba(211,161,58,.16);display:flex;align-items:center;justify-content:center;flex:none;}
+  .cinfo-item .ic svg{width:18px;height:18px;color:var(--gold-400);}
+  .cinfo-item b{display:block;font-size:13.5px;margin-bottom:3px;}
+  .cinfo-item span{font-size:13px;color:rgba(255,255,255,.62);}
+  .social-row{display:flex;gap:10px;margin-top:26px;}
+  .social-row a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .25s ease;}
+  .social-row a:hover{background:var(--gold-500);}
+  .social-row svg{width:16px;height:16px;color:#fff;}
+
+  .contact-social{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+  .social-btn{
+    display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    transition:background .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  .social-btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);border-color:rgba(255,255,255,.28);}
+  .social-btn .ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+  .social-btn .ic svg{width:19px;height:19px;color:#fff;}
+  .social-btn .txt b{display:block;font-size:14px;font-weight:700;color:#fff;}
+  .social-btn .txt span{font-size:12px;color:rgba(255,255,255,.55);}
+  .social-btn.whatsapp .ic{background:#25D366;}
+  .social-btn.facebook .ic{background:#1877F2;}
+  .social-btn.linkedin .ic{background:#0A66C2;}
+
+  .contact-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px;box-shadow:var(--shadow-sm);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--indigo-900);margin-bottom:7px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);font-family:'Inter',sans-serif;
+    font-size:14px;color:var(--ink);background:var(--mist);transition:border-color .2s ease, background .2s ease;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--indigo-600);background:#fff;}
+  .field{margin-bottom:16px;}
+  .contact-form textarea{resize:vertical;min-height:110px;}
+  .contact-form .btn{width:100%;margin-top:6px;padding:15px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#080c2c;color:rgba(255,255,255,.6);padding:70px 0 0;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .foot-brand .brand-name{color:#fff;}
+  .foot-brand p{font-size:13.5px;margin:16px 0 20px;line-height:1.7;max-width:280px;}
+  footer h4{color:#fff;font-size:14.5px;margin-bottom:20px;}
+  footer ul li{margin-bottom:12px;}
+  footer ul a{font-size:13.5px;transition:color .2s ease;}
+  footer ul a:hover{color:var(--gold-400);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:24px 0;flex-wrap:wrap;gap:10px;font-size:12.5px;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:1080px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .team-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    .stats-row div{border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:20px;margin-bottom:20px;}
+    .process-wrap{grid-template-columns:repeat(2,1fr);gap:34px 0;}
+    .process-wrap::before{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:860px){
+    nav.main-nav{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;}
+    .testi-grid{grid-template-columns:1fr;}
+    .about-points{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media(max-width:640px){
+    .services-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .cta-banner{flex-direction:column;text-align:center;padding:40px 26px;}
+    .cta-banner p{margin-left:auto;margin-right:auto;}
+    .trustbar .container{flex-direction:column;align-items:flex-start;}
+    .brand-name{font-size:26px;}
+    section.pad{padding:70px 0;}
+  }
+
+  /* Mobile nav drawer */
+  .mobile-nav{
+    position:fixed;top:0;right:-320px;width:300px;height:100vh;background:#fff;z-index:600;
+    box-shadow:-10px 0 30px rgba(0,0,0,.15);transition:right .35s ease;padding:100px 30px 30px;
+  }
+  .mobile-nav.open{right:0;}
+  .mobile-nav a{display:block;padding:14px 0;font-weight:700;border-bottom:1px solid var(--line);}
+  .mobile-nav .btn{margin-top:24px;width:100%;}
+  .scrim{position:fixed;inset:0;background:rgba(8,12,44,.5);z-index:550;opacity:0;visibility:hidden;transition:opacity .3s ease;}
+  .scrim.show{opacity:1;visibility:visible;}
+</style>
+</head>
+<body>
+
+<!-- ================= SPLASH INTRO ================= -->
+<div id="splash">
+  <div class="splash-logo"><img src="LOGO MF.jpeg" alt="Logo Transit"></div>
+  <div class="splash-name"><em>MF</em> Transit</div>
+  <div class="splash-bar"><i></i></div>
+  <div class="splash-tag">Import &nbsp;·&nbsp; Export &nbsp;·&nbsp; Transit</div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#accueil" class="brand">
+      <div class="brand-logo"><img src="LOGO MF.jpeg" alt="Logo Transit"></div>
+      <div class="brand-name">MF <em>Transit</em></div>
+    </a>
+    <nav class="main-nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#direction">Notre direction</a>
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#processus">Processus</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="phone-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.23a2 2 0 0 1 2.11-.45c.84.32 1.72.54 2.62.66A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+242 06 512 98 13</span>
+      </div>
+      <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#accueil">Accueil</a>
+  <a href="#apropos">À propos</a>
+  <a href="#direction">Notre direction</a>
+  <a href="#services">Services</a>
+  <a href="#pourquoi">Pourquoi nous</a>
+  <a href="#processus">Processus</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-indigo">Demander un devis</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="accueil">
+  <svg class="hero-routes" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <path d="M-50 550 C 250 500, 400 600, 650 480 S 1000 350, 1300 380" stroke="#e6bb5c" stroke-width="2" fill="none" stroke-dasharray="2 12"/>
+    <path d="M-50 200 C 300 260, 500 120, 800 200 S 1100 280, 1300 180" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="2 10"/>
+    <circle cx="650" cy="480" r="5" fill="#e6bb5c"/>
+    <circle cx="180" cy="530" r="4" fill="#ffffff"/>
+    <circle cx="1000" cy="350" r="4" fill="#e6bb5c"/>
+  </svg>
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow"><i></i>Import · Export · Transit international</span>
+      <h1>Votre partenaire de confiance pour l'<span>import &amp; l'export</span></h1>
+      <p class="lead">MF Transit accompagne entreprises et particuliers dans toutes leurs opérations de transit international : transport routier, fret maritime, fret aérien et formalités douanières.</p>
+      <div class="slogan-line">
+        <b>Rapid<em>i</em>té</b><b>Sécurité</b><b>Fiabilité</b><b>Transparence</b>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-gold">Demander un devis gratuit</a>
+        <a href="#services" class="btn btn-outline">Découvrir nos services</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12+</b><span>Années d'expérience</span></div>
+        <div><b>3 500+</b><span>Expéditions traitées</span></div>
+        <div><b>98%</b><span>Clients satisfaits</span></div>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <div class="hero-card">
+        <img src="PORT.jpeg" alt="MF Transit - Transit, Douane & Logistique Internationale" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="float-card fc1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+        <div><b>Suivi en temps réel</b><span>Traçabilité 24/7</span></div>
+      </div>
+      <div class="float-card fc2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <div><b>Dédouanement rapide</b><span>Conforme &amp; sécurisé</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-cut" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C 360 70, 1080 -10, 1440 30 L1440 60 L0 60 Z" fill="#ffffff"/></svg>
+</section>
+
+<!-- ================= TRUST BAR ================= -->
+<section class="trustbar">
+  <div class="container">
+    <p>Nos domaines d'intervention</p>
+    <div class="trust-tags">
+      <span>Transport routier</span>
+      <span>Fret maritime</span>
+      <span>Fret aérien</span>
+      <span>Douane &amp; formalités</span>
+      <span>Entreposage</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="pad" id="apropos">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="sec-eyebrow">À propos de MF Transit</span>
+      <h2>Une expertise locale, une exigence internationale</h2>
+      <p>Implantée au cœur des corridors logistiques d'Afrique centrale, MF Transit accompagne importateurs, exportateurs et industriels dans la gestion complète de leurs flux de marchandises, du chargement à la livraison finale.</p>
+      <p>Notre équipe de transitaires et déclarants en douane agréés met son savoir-faire au service de la fluidité de vos opérations, avec un engagement constant : la rapidité, la sécurité, la fiabilité et la transparence à chaque étape.</p>
+      <ul class="about-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Équipe de transitaires certifiés</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Suivi personnalisé de chaque dossier</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Réseau de partenaires internationaux</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Conformité douanière garantie</li>
+      </ul>
+      <a href="#contact" class="btn btn-indigo">Contacter un conseiller</a>
+    </div>
+    <div class="about-media reveal">
+      <div class="frame">
+        <img src="FILLES-entrepot.jpeg" alt="Entrepôt MF Transit" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="about-badge">
+        <b>12+</b>
+        <span>années au service de l'import-export</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= NOTRE DIRECTION ================= -->
+<section class="pad" id="direction" style="background:var(--mist);">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">L'équipe dirigeante</span>
+      <h2>Notre direction</h2>
+      <p>Une direction expérimentée qui pilote au quotidien la qualité et la fiabilité de nos opérations de transit.</p>
+    </div>
+    <div class="team-grid">
+
+      <!-- Directeur Général -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="BDDIA-VR.jpeg" alt="Directeur Général MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <h3>Directeur Général</h3>
+        <p>Courte présentation du parcours et de l'expertise de ce responsable au sein de MF Transit.</p>
+      </div>
+
+      <!-- Directeur des Opérations -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="FILLE.jpeg" alt="Directeur des Opérations MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <h3>Directeur des Opérations</h3>
+        <p>Courte présentation du parcours et de l'expertise de ce responsable au sein de MF Transit.</p>
+      </div>
+
+      <!-- Directeur Douane & Formalités -->
+      <div class="team-card reveal">
+        <div class="team-photo">
+          <img src="BD.png" alt="Directeur Douane & Formalités MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <h3>Directeur Douane &amp; Formalités</h3>
+        <p>Courte présentation du parcours et de l'expertise de ce responsable au sein de MF Transit.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="pad" id="services" style="background:var(--mist);">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Ce que nous faisons</span>
+      <h2>Nos services de transit</h2>
+      <p>Une couverture complète de la chaîne logistique, du premier kilomètre à la mise à disposition finale de vos marchandises.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1. TRANSPORT ROUTIER -->
+      <div class="svc-card reveal">
+        <div class="svc-media">
+          <div class="svc-num">01</div>
+          <img src="AG-CMA.jpeg" alt="Transport routier MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="svc-body">
+          <h3>Transport routier</h3>
+          <p>Acheminement de vos marchandises par voie terrestre entre ports, entrepôts et sites clients, avec un suivi rigoureux de chaque convoi et un agent MF Transit dédié à chaque chargement.</p>
+          <a href="#contact" class="svc-link">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <!-- 2. FRET MARITIME -->
+      <div class="svc-card reveal">
+        <div class="svc-media">
+          <div class="svc-num">02</div>
+          <img src="AG-PORT.jpeg" alt="Fret maritime MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="svc-body">
+          <h3>Fret maritime</h3>
+          <p>Gestion complète de vos expéditions par conteneur : réservation d'espace, suivi au port, coordination avec nos équipes basées sur les quais jusqu'à la livraison.</p>
+          <a href="#contact" class="svc-link">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <!-- 3. FRET AERIEN -->
+      <div class="svc-card reveal">
+        <div class="svc-media">
+          <div class="svc-num">03</div>
+          <img src="AG-AERO.jpeg" alt="Fret aérien MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="svc-body">
+          <h3>Fret aérien</h3>
+          <p>Solution rapide pour vos envois urgents ou à forte valeur : coordination sur tarmac, chargement en zone cargo arrière et transmission des documents de vol en temps réel.</p>
+          <a href="#contact" class="svc-link">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <!-- 4. DOUANE & FORMALITES -->
+      <div class="svc-card reveal">
+        <div class="svc-media">
+          <div class="svc-num">04</div>
+          <img src="AG-FORMALITE.jpeg" alt="Douane et formalités MF Transit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="svc-body">
+          <h3>Douane &amp; formalités</h3>
+          <p>Déclaration en douane, dédouanement et gestion de toutes les formalités administratives, en lien direct avec les services de la Douane Congolaise à Brazzaville et Pointe-Noire.</p>
+          <a href="#contact" class="svc-link">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="pad why-section" id="pourquoi">
+  <div class="container">
+    <div class="sec-head reveal" style="max-width:640px;">
+      <span class="sec-eyebrow">Nos engagements</span>
+      <h2 style="color:#fff;">Pourquoi choisir MF Transit</h2>
+      <p style="color:rgba(255,255,255,.6);">Quatre principes qui guident chacune de nos opérations, du premier contact jusqu'à la livraison finale.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg></div>
+        <h3>Rapidité</h3>
+        <p>Des délais de traitement optimisés à chaque étape de la chaîne logistique.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3Z"/></svg></div>
+        <h3>Sécurité</h3>
+        <p>Un contrôle rigoureux et une protection totale de vos marchandises.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <h3>Fiabilité</h3>
+        <p>Une équipe expérimentée et des partenaires de confiance à chaque étape.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Transparence</h3>
+        <p>Une communication claire et un suivi accessible à tout moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="pad" id="processus">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Comment ça marche</span>
+      <h2>Notre processus en 4 étapes</h2>
+      <p>Un déroulement simple et transparent, du premier échange jusqu'à la livraison de vos marchandises.</p>
+    </div>
+    <div class="process-wrap">
+      <div class="proc-step reveal">
+        <div class="proc-num">1</div>
+        <h3>Demande de devis</h3>
+        <p>Vous nous transmettez les détails de votre expédition et vos besoins spécifiques.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">2</div>
+        <h3>Prise en charge</h3>
+        <p>Nos équipes organisent la collecte et préparent les documents nécessaires.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">3</div>
+        <h3>Transit &amp; douane</h3>
+        <p>Acheminement et dédouanement, avec suivi en temps réel de votre dossier.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">4</div>
+        <h3>Livraison finale</h3>
+        <p>Remise de vos marchandises à destination, dans les délais convenus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band">
+  <div class="container stats-row">
+    <div><b>12+</b><span>ANNÉES D'EXPÉRIENCE</span></div>
+    <div><b>3 500+</b><span>EXPÉDITIONS TRAITÉES</span></div>
+    <div><b>40+</b><span>PAYS DESSERVIS</span></div>
+    <div><b>98%</b><span>CLIENTS SATISFAITS</span></div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="pad" style="background:var(--mist);">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Témoignages</span>
+      <h2>Ce que disent nos clients</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>« Une équipe réactive qui a su gérer notre dédouanement dans des délais très courts. Nous recommandons sans hésiter. »</p>
+        <div class="testi-who"><div class="testi-avatar">JB</div><div><b>Jean B.</b><span>Importateur, Brazzaville</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>« Le suivi transparent de nos conteneurs nous a permis de mieux planifier notre production. Un vrai partenaire de confiance. »</p>
+        <div class="testi-who"><div class="testi-avatar">AN</div><div><b>Aïcha N.</b><span>Responsable logistique</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>« Du transport routier à la livraison, tout a été géré avec professionnalisme. MF Transit est notre référence pour l'export. »</p>
+        <div class="testi-who"><div class="testi-avatar">PK</div><div><b>Paul K.</b><span>Exportateur</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="pad" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div>
+        <h2>Prêt à expédier vos marchandises en toute confiance ?</h2>
+        <p>Contactez notre équipe pour un devis personnalisé et une prise en charge rapide de votre dossier.</p>
+      </div>
+      <a href="#contact" class="btn btn-gold">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="pad" id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Notre équipe vous répond sous 24h ouvrées pour toute demande de devis ou d'information.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-card reveal">
+        <h3>Coordonnées</h3>
+        <p>Basés à Brazzaville et Pointe-Noire pour vous accompagner sur tout le territoire.</p>
+        <div class="cinfo-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Adresse</b><span>Avenue de l'Indépendance, Brazzaville, Congo</span></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.23a2 2 0 0 1 2.11-.45c.84.32 1.72.54 2.62.66A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><b>Téléphone</b><span>+242 06 512 98 13</span></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2Z"/></svg></div>
+          <div><b>Email</b><span>contact@mftransit.com</span></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><b>Horaires</b><span>Lun – Ven : 8h00 – 18h00</span></div>
+        </div>
+        <div class="contact-social">
+          <a href="#" class="social-btn whatsapp" target="_blank" rel="noopener">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C11.6 9 11.1 7.8 11 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></div>
+            <div class="txt"><b>WhatsApp</b><span>Discutez avec nous directement</span></div>
+          </a>
+          <a href="#" class="social-btn facebook" target="_blank" rel="noopener">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></div>
+            <div class="txt"><b>Facebook</b><span>Suivez notre actualité</span></div>
+          </a>
+          <a href="#" class="social-btn linkedin" target="_blank" rel="noopener">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.26-.02-2.88-1.76-2.88-1.76 0-2.03 1.37-2.03 2.79V21h-4V9Z"/></svg></div>
+            <div class="txt"><b>LinkedIn</b><span>Notre page professionnelle</span></div>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="return false;">
+        <div class="form-row">
+          <div class="field"><label>Nom complet</label><input type="text" placeholder="Votre nom" required></div>
+          <div class="field"><label>Téléphone</label><input type="tel" placeholder="+242 ..." required></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" placeholder="vous@exemple.com" required></div>
+        <div class="field">
+          <label>Service concerné</label>
+          <select>
+            <option>Transport routier</option>
+            <option>Fret maritime</option>
+            <option>Fret aérien</option>
+            <option>Douane &amp; formalités</option>
+          </select>
+        </div>
+        <div class="field"><label>Message</label><textarea placeholder="Décrivez votre besoin (type de marchandise, origine, destination...)"></textarea></div>
+        <button class="btn btn-indigo">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">MF <em style="font-style:italic;font-weight:600;">Transit</em></div>
+        <p>Votre partenaire de confiance pour toutes vos opérations de transit, import et export en Afrique centrale.</p>
+        <div class="social-row">
+          <a href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C11.6 9 11.1 7.8 11 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.26-.02-2.88-1.76-2.88-1.76 0-2.03 1.37-2.03 2.79V21h-4V9Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#direction">Notre direction</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Transport routier</a></li>
+          <li><a href="#services">Fret maritime</a></li>
+          <li><a href="#services">Fret aérien</a></li>
+          <li><a href="#services">Douane &amp; formalités</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Avenue de l'Indépendance, Brazzaville</li>
+          <li>+242 06 512 98 13</li>
+          <li>contact@mftransit.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MF Transit. Tous droits réservés.</span>
+      <span>Conçu avec rigueur pour vos opérations d'import-export.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Splash intro
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('splash').classList.add('hide');
+      document.body.style.overflow = 'auto';
+    }, 2400);
+  });
+  document.body.style.overflow = 'hidden';
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const scrim = document.getElementById('scrim');
+  function toggleNav(open){
+    mobileNav.classList.toggle('open', open);
+    scrim.classList.toggle('show', open);
+  }
+  burger.addEventListener('click', () => toggleNav(true));
+  scrim.addEventListener('click', () => toggleNav(false));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleNav(false)));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
